@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#121826,#eef1f7);--mut:light-dark(#5a6275,#9aa3b8);--pan:light-dark(#eef1f8,#1a1f2c);--key:light-dark(#ffffff,#242b3c);--line:light-dark(#d3d9e6,#333b50);--blue:light-dark(#2140c4,#7f97ff);--blue2:light-dark(#e3e8fb,#232c52);--hot:#e8452c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;border:0;background:none}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -42,8 +42,8 @@ header h1{margin:0;font-size:22px;line-height:1.05;flex:1}
 </header>
 
 <style>
-.app{display:grid;gap:10px;padding:10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));max-width:1400px;margin:0 auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "out" "sug" "kb"}
-@media(min-width:900px){.app{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"out ph" "sug ph" "kb ph";align-items:start}}
+.app{flex:1;width:100%;display:grid;gap:10px;padding:10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));max-width:1400px;margin:0 auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ph" "out" "sug" "kb"}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"out ph" "sug ph" "kb ph"}}
 .out{grid-area:out;display:grid;gap:8px}
 #t{width:100%;min-height:118px;max-height:30vh;resize:none;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--pan);font-size:var(--fs,28px);line-height:1.25}
 #t:focus{border-color:var(--blue);outline:none}
@@ -80,7 +80,7 @@ header h1{margin:0;font-size:22px;line-height:1.05;flex:1}
 
 <style>
 .ph{grid-area:ph;background:var(--pan);border-radius:18px;padding:10px;display:grid;gap:10px}
-@media(min-width:900px){.ph{position:sticky;top:10px;max-height:calc(100vh - 20px);grid-template-rows:auto auto minmax(0,1fr) auto}}
+@media(min-width:900px){.ph{grid-template-rows:auto auto minmax(0,1fr) auto;max-height:calc(100dvh - 90px);align-self:stretch}}
 .pin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pin button{min-height:58px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:19px;padding:6px;line-height:1.15}
 .pin button:active{transform:scale(.96)}
@@ -112,14 +112,15 @@ header h1{margin:0;font-size:22px;line-height:1.05;flex:1}
 </section>
 
 <style>
-.kb{grid-area:kb;display:grid;gap:6px;user-select:none;-webkit-user-select:none}
-.kr{display:flex;gap:6px}
-.k{flex:1;min-height:var(--kh,58px);border-radius:12px;background:var(--key);border:1px solid var(--line);box-shadow:0 2px 0 var(--line);font-size:24px;display:grid;place-items:center;padding:0}
+.kb{grid-area:kb;display:grid;grid-auto-rows:minmax(var(--kh,52px),1fr);gap:6px;user-select:none;-webkit-user-select:none}
+.kr{display:flex;gap:6px;align-items:stretch}
+.k{flex:1;min-height:0;border-radius:12px;background:var(--key);border:1px solid var(--line);box-shadow:0 2px 0 var(--line);font-size:24px;display:grid;place-items:center;padding:0}
 .k:active,.k.dn{background:var(--blue2);transform:translateY(1px);box-shadow:none}
 .k.f{background:var(--pan);font-size:16px;font-weight:700}
 .k.sp{flex:4;font-size:16px;color:var(--mut)}
 .k.on{background:var(--blue);color:#fff}
-@media(max-width:600px){.k{min-height:min(var(--kh,58px),48px);font-size:20px}.kr{gap:4px}.kb{gap:5px}}
+@media(max-width:600px){.kb{grid-auto-rows:minmax(min(var(--kh,52px),46px),1fr);gap:5px}.k{font-size:20px}.kr{gap:4px}}
+@media(min-height:700px){.k{font-size:clamp(24px,3.2vh,34px)}.k.f,.k.sp{font-size:18px}}
 .kb.hid{display:none}
 </style>
 <section class="kb" id="kb" aria-label="Clavier"></section>
@@ -175,7 +176,7 @@ header h1{margin:0;font-size:22px;line-height:1.05;flex:1}
     <div class="bt"><button id="test" class="pri">Tester la voix</button></div>
     <label class="ch"><input type="checkbox" id="autoclr"> Effacer le texte après avoir parlé</label>
     <div class="row"><label for="fs">Taille du texte écrit</label><input type="range" id="fs" min="20" max="48" step="2"></div>
-    <div class="row"><label for="kh">Hauteur des touches</label><input type="range" id="kh" min="44" max="84" step="4"></div>
+    <div class="row"><label for="kh">Hauteur minimale des touches</label><p class="note">Le clavier occupe toute la place libre ; ce réglage fixe seulement un minimum.</p><input type="range" id="kh" min="44" max="96" step="4"></div>
     <div class="row"><h3>Clavier</h3><div class="seg" id="kbm"><button data-v="app">Clavier de l'appli</button><button data-v="os">Clavier de l'iPad</button></div></div>
     <div class="row"><h3>Appuis en double</h3><p class="note">Ignore une même touche répétée trop vite (tremblements, appui qui rebondit).</p><div class="seg" id="debm"><button data-v="0">Non</button><button data-v="250">Léger</button><button data-v="500">Fort</button></div></div>
     <div class="row">
@@ -232,23 +233,25 @@ const SEED={};for(const k in SEED0)SEED[norm(k)]=SEED0[k].split(' ');
 
 /* ---------- données ---------- */
 const CATS=[
- ['essentiel','Essentiel',["Oui","Non","Je ne sais pas","Attends, j'écris","Merci","S'il te plaît","D'accord","Pardon","Tu peux répéter ?","C'est bon"]],
- ['besoins','Besoins',["J'ai soif","J'ai faim","J'ai besoin d'aller aux toilettes","J'ai mal","Tu peux m'aider ?","Tu peux me changer de position ?","J'ai chaud","J'ai froid","Je suis fatigué","J'aimerais sortir"]],
- ['ressenti','Ressenti',["Je vais bien","Ça ne va pas","Je suis content","Ça m'agace","Ça me fait rire","J'en ai marre","Je suis inquiet","Je m'ennuie"]],
- ['social','Discuter',["Bonjour !","Salut, ça va ?","Et toi, comment tu vas ?","Raconte-moi","Je suis d'accord avec toi","Je ne suis pas d'accord","Laisse-moi finir, j'écris","À bientôt !"]],
- ['questions','Questions',["Quelle heure est-il ?","Qu'est-ce qu'on fait aujourd'hui ?","Qui vient ?","Où est-ce qu'on va ?","C'est quand ?","Tu peux parler moins vite ?"]],
+ ['essentiel','Essentiel',["Oui","Non","Je ne sais pas","Attends, j'écris","Merci","Merci beaucoup","S'il te plaît","D'accord","Peut-être","Pardon","Tu peux répéter ?","Je n'ai pas compris","C'est bon","Ce n'est pas grave","Pas maintenant","Plus tard","Encore","Stop, arrête","J'ai fini","Exactement !"]],
+ ['besoins','Besoins',["J'ai soif","J'ai faim","J'ai besoin d'aller aux toilettes","J'ai mal","Tu peux m'aider ?","Tu peux me changer de position ?","Je suis mal installé","J'ai chaud","J'ai froid","Je suis fatigué","Je voudrais me reposer","J'aimerais sortir","Tu peux ouvrir la fenêtre ?","Tu peux me passer ma tablette ?","Tu peux monter le son ?","Appelle quelqu'un, s'il te plaît"]],
+ ['ressenti','Ressenti',["Je vais bien","Ça ne va pas","Ça va mieux","Je suis content","Je suis heureux de te voir","Ça me fait rire","Ça me touche","Je suis fier de moi","Ça m'agace","J'en ai marre","Je suis triste","Je suis inquiet","J'ai peur","Je suis stressé","Je m'ennuie","C'est frustrant de ne pas pouvoir parler"]],
+ ['social','Discuter',["Bonjour !","Salut, ça va ?","Et toi, comment tu vas ?","Quoi de neuf ?","Raconte-moi","C'est génial !","C'est drôle !","Tu as raison","Je suis d'accord avec toi","Je ne suis pas d'accord","J'ai une question","J'ai une idée","Laisse-moi finir, j'écris","Merci d'être venu","Bonne journée !","À bientôt !"]],
+ ['questions','Questions',["Quelle heure est-il ?","Quel jour on est ?","Qu'est-ce qu'on fait aujourd'hui ?","Qui vient ?","Où est-ce qu'on va ?","C'est quand ?","Pourquoi ?","Comment ça s'est passé ?","Tu as des nouvelles ?","Qu'est-ce qu'on mange ?","Tu restes combien de temps ?","Qu'est-ce que tu en penses ?","Tu peux parler moins vite ?","Tu peux parler plus fort ?","On peut en reparler plus tard ?","Tu as vu le match ?"]],
  ['miennes','Mes phrases',[]]
 ];
 const COLS=['#2140c4','#e8452c','#7a3fc0','#0f8a8a','#c47a00','#5a6275','#c2185b','#2e7d32','#00838f','#6d4c41'];
 const DEF_ABBR=[["stp","s'il te plaît"],["svp","s'il vous plaît"],["jsp","je ne sais pas"],["cv","ça va"],["pq","pourquoi"],["bcp","beaucoup"],["tkt","ne t'inquiète pas"],["dsl","désolé"],["rdv","rendez-vous"],["auj","aujourd'hui"],["qqch","quelque chose"],["qqn","quelqu'un"]];
 const defPh=()=>Object.fromEntries(CATS.map(c=>[c[0],c[2].slice()]));
-const DEF={ph:defPh(),cats:[],uni:{},form:{},bi:{},hist:[],abbr:DEF_ABBR.map(a=>a.slice()),pron:[],
-  set:{voice:'',rate:1,pitch:1,vol:1,fs:28,kh:62,autoclr:true,tap:'speak',kbd:'app',mode:'button',deb:'0'}};
+const DEF={pv:2,ph:defPh(),cats:[],uni:{},form:{},bi:{},hist:[],abbr:DEF_ABBR.map(a=>a.slice()),pron:[],
+  set:{voice:'',rate:1,pitch:1,vol:1,fs:28,kh:52,autoclr:true,tap:'speak',kbd:'app',mode:'button',deb:'0'}};
 const merge=d=>{const s={...DEF,...d,set:{...DEF.set,...(d.set||{})}};
   s.ph={...defPh(),...(d.ph||{})};s.cats=Array.isArray(d.cats)?d.cats:[];
   for(const c of s.cats)if(!s.ph[c.id])s.ph[c.id]=[];
   if(!Array.isArray(s.abbr))s.abbr=DEF_ABBR.map(a=>a.slice());if(!Array.isArray(s.pron))s.pron=[];
-  if(!Array.isArray(s.hist))s.hist=[];return s};
+  if(!Array.isArray(s.hist))s.hist=[];
+  if((s.pv||1)<2){for(const c of CATS){const L=s.ph[c[0]];for(const p of c[2])if(!L.includes(p))L.push(p)}s.pv=2}
+  return s};
 const KEY='mavoix.v1';
 let S=merge({});
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.ph)S=merge(d)}catch(e){}
